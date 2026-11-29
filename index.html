@@ -618,6 +618,104 @@
   }
   @media print{body{background:#fff!important}.stat,.card,.dcard,.dpanel,.tablewrap{box-shadow:none!important}}
   /* ===== จบบล็อกธีมใหม่ v61 ===== */
+  /* ===== หน้าใหม่ "แจ้งเตือน พจส." (v64, 2026-11-29) — คลาสขึ้นต้น tga- ใต้ .tga ไม่ชนกับหน้าอื่น ===== */
+  nav.tabs button .tgb{min-width:19px;height:19px;padding:0 6px;border-radius:999px;background:#ef4444;color:#fff;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1}
+  nav.tabs button .tgb[hidden]{display:none}
+  .tga{--tk:#0b1b33;--tm:#51607a;--tl:#6b7a93;--tline:#e8effa;--tb:#1d4ed8;--tg:#047857;color:var(--tk);line-height:1.5}
+  .tga button{font-family:inherit;cursor:pointer}
+  .tga a{color:inherit}
+  .tga .tga-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 18px;margin-bottom:16px}
+  .tga .tga-title h2{margin:0;font-family:var(--fd);font-size:25px;font-weight:600;line-height:1.25}
+  .tga .tga-title p{margin:2px 0 0;font-size:13.5px;color:var(--tm)}
+  .tga .tga-right{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+  .tga .tga-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .tga .tga-pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+  .tga .tga-pill.ok{background:#d1fae5;color:#047857}.tga .tga-pill.bad{background:#fee2e2;color:#b91c1c}.tga .tga-pill.wait{background:#e0f2fe;color:#0369a1}.tga .tga-pill.off{background:#fef3c7;color:#92400e}
+  .tga .tga-range{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+  .tga .tga-pre{display:flex;gap:6px;flex-wrap:wrap}
+  .tga .tga-btn{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:#fff;color:#34455f;border:1px solid #d9e5f7}
+  .tga .tga-btn.on{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 5px 12px rgba(29,78,216,.25)}
+  .tga .tga-dates{display:flex;align-items:center;gap:7px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #d9e5f7;font-size:13px;color:var(--tl)}
+  .tga .tga-dates input{border:1px solid #dce6f5;border-radius:9px;padding:5px 8px;font-size:13.5px;font-weight:600;background:#f3f7fe;color:var(--tk)}
+  .tga .tga-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  .tga .tga-kpi{padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid #fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}
+  .tga .tga-kpi .k{font-size:13px;color:var(--tm);font-weight:500}
+  .tga .tga-kpi .v{font-family:var(--fd);font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.4px}
+  .tga .tga-kpi .v small{font-size:13px;font-weight:400;color:var(--tl);margin-left:5px;letter-spacing:0}
+  .tga .tga-kpi .l{height:4px;width:40px;border-radius:999px;margin-top:2px}
+  .tga .tga-filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:11px 15px;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid #fff;box-shadow:var(--shadow);margin-bottom:16px}
+  .tga .tga-fl{font-size:12.5px;color:var(--tm);font-weight:600}
+  .tga .tga-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .tga .tga-chip{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:#f3f7fe;color:#34455f;border:1px solid #dce6f5}
+  .tga .tga-chip.on{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 5px 12px rgba(29,78,216,.22)}
+  .tga .tga-chip span{opacity:.8;margin-left:3px}
+  .tga .tga-q{margin-left:auto;min-width:200px;border:1px solid #dce6f5;background:#f3f7fe;border-radius:12px;padding:7px 12px;font-size:13.5px;color:var(--tk)}
+  .tga .tga-cols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+  .tga .tga-feed{flex:1 1 640px;min-width:0;background:rgba(255,255,255,.95);border:1px solid #fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .tga .tga-fh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:2px solid #cfe0fb;background:#eef4ff}
+  .tga .tga-fh h3{margin:0;font-family:var(--fd);font-size:15.5px;font-weight:600;color:var(--tb)}
+  .tga .tga-fh span{font-size:12.5px;color:var(--tm)}
+  .tga .tga-flash{padding:9px 18px;background:#fef2f2;color:#b91c1c;font-size:13px;border-bottom:1px solid #fecaca}
+  .tga .tga-empty{padding:34px 20px;text-align:center;color:var(--tl);font-size:14px}
+  .tga .tga-r{display:grid;grid-template-columns:62px 168px 1fr auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--tline);cursor:pointer}
+  .tga .tga-r:hover{background:#f8fbff}.tga .tga-r.open{background:#f6faff}
+  .tga .tga-t{display:flex;flex-direction:column;line-height:1.25}
+  .tga .tga-t b{font-family:var(--fd);font-size:15px;font-weight:600}.tga .tga-t small{font-size:11.5px;color:var(--tl)}
+  .tga .tga-ty{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;width:fit-content}
+  .tga .tga-ty i{width:9px;height:9px;border-radius:50%;flex:none}
+  .tga .tga-m{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .tga .tga-m .a{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.tga .tga-m .b{font-size:12.5px;color:var(--tl);overflow-wrap:anywhere}
+  .tga .tga-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:500}
+  .tga .tga-links a{color:var(--tb);text-decoration:none}.tga .tga-links a:hover{text-decoration:underline}
+  .tga .tga-links a.tel{color:var(--tg);font-weight:700}
+  .tga .tga-a{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .tga .tga-st{padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .tga .tga-st.new{background:#dbeafe;color:#1d4ed8}.tga .tga-st.ack{background:#e0f2fe;color:#0369a1}.tga .tga-st.called{background:#d1fae5;color:#047857}
+  .tga .tga-go{padding:6px 15px;border-radius:11px;border:0;background:var(--grad-btn);color:#fff;font-size:13px;font-weight:600;box-shadow:0 5px 12px rgba(29,78,216,.25);white-space:nowrap}
+  .tga .tga-go.alt{background:linear-gradient(120deg,#059669,#10b981);box-shadow:0 5px 12px rgba(5,150,105,.28)}
+  .tga .tga-go[disabled]{opacity:.55;cursor:wait}
+  .tga .tga-d{padding:4px 18px 18px;border-bottom:1px solid var(--tline);background:#f6faff;display:flex;flex-wrap:wrap;gap:18px}
+  .tga .tga-d>div{flex:1 1 280px;min-width:0}
+  .tga .tga-steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tga .tga-steps b{font-size:12.5px;color:var(--tm);margin-right:2px}
+  .tga .tga-step{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;color:#34455f;border:1px solid #cfe0fb}
+  .tga .tga-step.on{background:var(--grad-btn);color:#fff;border-color:transparent}
+  .tga .tga-tel{margin-top:12px;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:#ecfdf5;border:1px solid #a7f3d0}
+  .tga .tga-tel .n{font-family:var(--fd);font-size:19px;font-weight:700;color:#065f46}
+  .tga .tga-tel small{display:block;font-size:12.5px;color:#047857}
+  .tga .tga-tel.none{background:#f8fafc;border-color:#e2e8f0}.tga .tga-tel.none small{color:var(--tl)}
+  .tga .tga-call{margin-left:auto;padding:8px 18px;border-radius:12px;background:linear-gradient(120deg,#059669,#10b981);color:#fff!important;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 5px 12px rgba(5,150,105,.3)}
+  .tga textarea{width:100%;box-sizing:border-box;margin-top:12px;border:1px solid #d9e5f7;border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;min-height:62px;resize:vertical;color:var(--tk)}
+  .tga .tga-hist{margin-top:10px;font-size:12.5px;color:var(--tm);display:flex;flex-direction:column;gap:3px}
+  .tga .tga-hist b{color:var(--tk)}
+  .tga .tga-more{display:block;width:100%;border:0;background:#f7faff;padding:13px;font-size:14px;color:var(--tb);font-weight:600}
+  .tga .tga-side{flex:1 1 320px;max-width:430px;min-width:300px;display:flex;flex-direction:column;gap:16px}
+  .tga .tga-pan{background:rgba(255,255,255,.95);border:1px solid #fff;border-radius:22px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .tga .tga-pan h3{margin:0;font-family:var(--fd);font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .tga .tga-pan h3 span{font-family:inherit;font-size:12.5px;font-weight:400;color:var(--tl)}
+  .tga .tga-chart{overflow-x:auto;padding-bottom:4px}
+  .tga .tga-bars{display:flex;align-items:flex-end;gap:8px;min-width:100%;width:max-content}
+  .tga .tga-bar{flex:1 0 36px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+  .tga .tga-bar .tot{font-family:var(--fd);font-size:13px;font-weight:700;color:#0f2a4a}
+  .tga .tga-bar .stk{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden}
+  .tga .tga-bar .stk div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:12px;font-weight:700;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.22)}
+  .tga .tga-bar .lb{font-size:11.5px;color:var(--tl);white-space:nowrap}
+  .tga .tga-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--tm)}
+  .tga .tga-leg span{display:flex;align-items:center;gap:6px}.tga .tga-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .tga .tga-rp{display:flex;flex-direction:column;gap:4px}
+  .tga .tga-rp .t{display:flex;justify-content:space-between;font-size:14px;gap:8px}.tga .tga-rp .t b{font-weight:500}.tga .tga-rp .t em{font-style:normal;font-weight:600;color:#b91c1c;white-space:nowrap}
+  .tga .tga-rp .bar{height:8px;border-radius:999px;background:#e6eefa;overflow:hidden}.tga .tga-rp .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ef4444)}
+  .tga .tga-rp .s{font-size:12px;color:var(--tl)}
+  .tga .tga-note{padding:13px 15px;border-radius:16px;background:#fffaeb;border:1px solid #fde68a;font-size:12.5px;color:#92400e;line-height:1.6}
+  .tga .tga-setup{padding:30px 22px;text-align:center}
+  .tga .tga-setup h3{margin:0 0 6px;font-family:var(--fd);font-size:18px}
+  .tga .tga-setup p{margin:0 auto 14px;max-width:520px;color:var(--tm);font-size:14px}
+  @media(max-width:980px){.tga .tga-right{align-items:flex-start}.tga .tga-range{justify-content:flex-start}.tga .tga-side{max-width:none}}
+  @media(max-width:760px){
+    .tga .tga-r{grid-template-columns:1fr auto;grid-template-areas:"t a" "ty ty" "m m";gap:8px 10px}
+    .tga .tga-t{grid-area:t;flex-direction:row;gap:8px;align-items:baseline}.tga .tga-ty{grid-area:ty}.tga .tga-m{grid-area:m}.tga .tga-a{grid-area:a}
+    .tga .tga-q{margin-left:0;width:100%}
+  }
 </style>
 </head>
 <body>
@@ -640,7 +738,8 @@
   <!-- 2026-08-17 · ย้าย Dashboard มาไว้อันแรกและไม่ใส่เลขกำกับ ตามที่ผู้ใช้สั่ง
        แท็บที่เหลือยังคงเลข 1-5 เดิม และแท็บเริ่มต้นเมื่อเปิดเว็บยังเป็น "เช็กคนขับ" เหมือนเดิม -->
   <button data-tab="dash">Dashboard</button>
-  <button data-tab="monitor">มอนิเตอร์ พจส.</button>
+  <button data-tab="monitor">Performance พจส.</button>
+  <button data-tab="alerts">แจ้งเตือน พจส. <span class="tgb" id="tgBadge" hidden>0</span></button>
   <button class="active" data-tab="roster"><span class="num">1</span> เช็กคนขับ &amp; จ่ายงาน</button>
   <button data-tab="dispatch"><span class="num">2</span> รายละเอียดงาน</button>
   <button data-tab="board"><span class="num">3</span> สถานะการวิ่งงาน</button>
@@ -2800,6 +2899,13 @@ function openLogin(){
     <div class="field"><label>ชื่อผู้บันทึก (CC)</label><input id="login_name" value="${esc(adminName)}" placeholder="เช่น CC สมชาย (กะเช้า)"></div>
     <div class="field" style="margin-top:12px"><label>URL ระบบกลาง (Google Apps Script) — ต้องใส่เพื่อแชร์ข้อมูลกับ CC เครื่องอื่น</label><input id="login_url" value="${esc(backendURL)}" placeholder="https://script.google.com/macros/s/.../exec"></div>
     <div class="hint" style="margin-top:10px;font-size:12.5px">
+      <b>แจ้งเตือน พจส. (จาก Telegram)</b> <span class="cno">— ตั้งครั้งเดียวต่อเครื่อง เก็บในเครื่องนี้เท่านั้น</span>
+      <div class="field" style="margin-top:6px"><label>URL สคริปต์รับแจ้งเตือน (Web app ลงท้าย /exec)</label><input id="login_alurl" value="${esc(tgUrl)}" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
+      <div class="field" style="margin-top:8px"><label>รหัส API (API_TOKEN ที่ตั้งไว้ใน Script Properties ของสคริปต์แจ้งเตือน)</label><input id="login_altok" type="password" value="${esc(tgTok)}" placeholder="วางรหัสที่นี่" autocomplete="new-password"></div>
+      <div style="margin-top:8px"><button class="btn mini" id="testAlert">🔍 ทดสอบแจ้งเตือน</button></div>
+      <div id="testAlertResult" class="mono" style="margin-top:6px;font-size:12px"></div>
+    </div>
+    <div class="hint" style="margin-top:10px;font-size:12.5px">
       <b>ส่งแผนงานไประบบ OMS</b>
       <label style="display:block;margin-top:6px"><input type="checkbox" id="omsAutoChk"${omsAuto?' checked':''}> ส่งอัตโนมัติทุกครั้งที่จ่ายงาน</label>
       <div class="cno" style="margin-top:4px">ถ้าปิด = ต้องกดส่งเองทีละงานจากปุ่มในคอลัมน์ “ส่ง OMS” หน้า 2</div>
@@ -2824,6 +2930,9 @@ async function doLogin(){
   const v=(document.getElementById('login_name').value||'').trim();if(!v){alert('กรุณาระบุชื่อผู้บันทึก');return;}
   const url=(document.getElementById('login_url').value||'').trim();
   adminName=v;lsSet('fleet:admin',adminName);
+  {const au=document.getElementById('login_alurl'),at=document.getElementById('login_altok');
+   if(au&&at){const nu=(au.value||'').trim(),nt=(at.value||'').trim();
+     if(nu!==tgUrl||nt!==tgTok){tgUrl=nu;tgTok=nt;lsSet('fleet:alert:url',tgUrl);lsSet('fleet:alert:tok',tgTok);tgRows=[];tgLoaded=false;tgErr='';tgFresh=0;}}}
   const ac=document.getElementById('omsAutoChk');
   if(ac)omsAuto=ac.checked;
   saveOmsCfg();
@@ -2832,7 +2941,7 @@ async function doLogin(){
   updateAdminChip();closeModal();
   flag('saving');
   await withBusy('กำลังโหลดข้อมูล…',async()=>{await Promise.allSettled([loadConfig(),loadRoutes(),loadOmsCfg(),loadTruckNotes(),loadDay()]);});
-  flag('ok');render();startPoll();startAlarms();startOmsWork();if(tab==='roster')scrollToCurrentHour();
+  flag('ok');render();startPoll();startAlarms();startOmsWork();tgStart();if(tab==='roster')scrollToCurrentHour();
 }
 function stampBy(){day.by=adminName;}
 function syncActual(){const a=document.getElementById('j_actual');if(a&&!a.dataset.touched)a.value=document.getElementById('j_truck').value;}
@@ -3926,7 +4035,7 @@ function render(){
     if(!validConfig(config))config=seed();
     if(!isPlain(day))day=normDay(blankDay());
     document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-    ({roster:renderRoster,dispatch:renderDispatch,board:renderBoard,plan:renderPlan,summary:renderSummary,dash:renderDash,monitor:renderMonitor}[tab])();
+    ({roster:renderRoster,dispatch:renderDispatch,board:renderBoard,plan:renderPlan,summary:renderSummary,dash:renderDash,monitor:renderMonitor,alerts:renderAlerts}[tab])();
   }catch(err){showFatal('วาดหน้าจอ ('+tab+')',err);}
 }
 
@@ -4165,6 +4274,17 @@ document.getElementById('modal').addEventListener('click',e=>{
       })
       .catch(e=>{out.textContent=(e&&e.timeout)?('❌ '+netErrText(e)+' — ระบบกลางรับคำขอแต่ตอบไม่ทันใน '+Math.round(NET_TIMEOUT/1000)+' วินาที')
                                               :'❌ ต่อไม่ได้เลย: URL ผิด หรือ deployment ถูกลบ/archive';out.style.color='var(--absent)';});
+    return;
+  }
+  if(e.target.closest('#testAlert')){
+    const u=(document.getElementById('login_alurl').value||'').trim(),k=(document.getElementById('login_altok').value||'').trim();
+    const out=document.getElementById('testAlertResult');
+    if(!u||!k){out.textContent='ใส่ URL และรหัส API ก่อน';out.style.color='var(--absent)';return;}
+    out.textContent='กำลังทดสอบ…';out.style.color='var(--muted)';
+    const keepU=tgUrl,keepK=tgTok;tgUrl=u;tgTok=k;
+    tgApi('count',{},NET_TIMEOUT).then(j=>{out.textContent='✅ เชื่อมต่อได้ · ตอนนี้มีรายการ "ใหม่" '+(Number(j.fresh)||0)+' รายการ (7 วันล่าสุด)';out.style.color='var(--present)';})
+      .catch(er=>{out.textContent='❌ '+tgErrText(er);out.style.color='var(--absent)';})
+      .finally(()=>{tgUrl=keepU;tgTok=keepK;});
     return;
   }
   if(e.target.closest('#saveJob')){saveJob();return;}
@@ -6118,6 +6238,7 @@ function monTableRows(T){
   let rows=T.rows.slice();
   const q=monQ.trim().toLowerCase();
   if(q)rows=rows.filter(r=>(r.name+' '+r.code+' '+r.truck).toLowerCase().indexOf(q)>=0);
+  if(monView==='top')rows=rows.filter(r=>r.status==='top');
   if(monView==='watch')rows=rows.filter(r=>r.status==='watch');
   if(monView==='none')rows=rows.filter(r=>r.status==='none');
   const val=r=>monSort==='avgRun'?(r.avgRun==null?-1:r.avgRun):(r[monSort]||0);
@@ -6213,7 +6334,7 @@ function renderMonitor(){
   const ds=T.dates, tbl=monTableHTML(T);
   const prog=monBusy?`<div class="m-load"><i style="width:${monNeed?Math.round(monDone/monNeed*100):100}%"></i></div>`:'';
   document.getElementById('view').innerHTML=`<div class="mon">
-    <div class="m-title"><div><h2>มอนิเตอร์ประสิทธิภาพ พจส.</h2>
+    <div class="m-title"><div><h2>Performance พจส.</h2>
       <p>ดูผลงานของ พจส. ทุกคนในหน้าเดียว เลือกช่วงวันที่ได้เอง · ตัวเลขใช้สูตรเดียวกับหน้า 4 และหน้า 6</p></div>
       <div class="m-info">ช่วงที่ดูอยู่ <b>${esc(monShort(ds[0]))}${ds.length>1?' – '+esc(monShort(ds[ds.length-1])):''}</b> · ${ds.length} วัน · มีข้อมูล ${T.haveDays} วัน${monBusy?' · กำลังดึง '+monDone+'/'+monNeed+' วัน…':''}</div></div>
     <div class="m-filters">
@@ -6226,7 +6347,7 @@ function renderMonitor(){
         <button class="m-chip ${monProd==='all'?'on':''}" data-mprod="all">ทั้งหมด</button>
         ${MON_PRODS.map(p=>`<button class="m-chip ${monProd===p.k?'on':''}" data-mprod="${p.k}"><i style="background:${p.c}"></i>${p.n}</button>`).join('')}</span></div>
       <div class="m-fg"><span class="m-fl">แสดง</span><span class="m-chips">
-        ${[['all','ทุกคน'],['watch','ควรติดตาม'],['none','ไม่ได้วิ่งงาน']].map(a=>`<button class="m-chip ${monView===a[0]?'on':''}" data-mview="${a[0]}">${a[1]}</button>`).join('')}</span></div>
+        ${[['all','ทุกคน'],['top','เด่น'],['watch','ควรติดตาม'],['none','ไม่ได้วิ่งงาน']].map(a=>`<button class="m-chip ${monView===a[0]?'on':''}" data-mview="${a[0]}">${a[1]}</button>`).join('')}</span></div>
       <div class="m-fg" style="margin-left:auto"><input type="search" id="mQ" placeholder="ค้นหาชื่อ / รหัส / เบอร์รถ" value="${esc(monQ)}"></div>
     </div>${prog}
     <div class="m-kpis">${monKpis(T)}</div>
@@ -6273,6 +6394,334 @@ document.getElementById('view').addEventListener('input',e=>{
   document.getElementById('mHint').textContent='แสดง '+tbl.count+' จาก '+monLast.rows.length+' คน · กดหัวคอลัมน์เพื่อเรียง · กดแถวเพื่อดูรายละเอียด';
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tab==='monitor'&&monOpen)monCloseOpen();});
+
+/* ========== หน้าใหม่ "แจ้งเตือน พจส." (v64 · 2026-11-29) ==========
+   ระบบ: V1 เท่านั้น  ·  ข้อมูลมาจากสคริปต์รับแจ้งเตือน Telegram "ตัวแยก" (คนละโปรเจกต์/คนละชีตกับระบบหลัก)
+   - หน้านี้ไม่อ่าน/ไม่เขียน day, config, routes ของระบบหลักเลย (ข้อมูลตารางวิ่งงาน/เช็กชื่อจึงไม่ได้รับผลกระทบ)
+   - URL + รหัส API ของสคริปต์แจ้งเตือน ตั้งที่ ⚙ ตั้งค่า เก็บในเครื่องเท่านั้น (ห้ามฝังรหัสไว้ในไฟล์นี้ — ไฟล์นี้เคยอยู่ใน repo สาธารณะ)
+   - สถานะมี 3 ขั้น: ใหม่ → รับทราบ → โทรแจ้งแล้ว  ทุก CC (ที่ตั้งชื่อผู้บันทึกแล้ว) กดได้ · ระบบบันทึกชื่อ+เวลา+ประวัติให้
+   - กดสถานะ = เปลี่ยนที่หน้าจอทันที แล้วส่งไปบันทึก ถ้าไม่สำเร็จจะย้อนกลับและแจ้งเตือน (ไม่ปล่อยให้เห็นว่าสำเร็จทั้งที่ไม่ได้บันทึก)
+   - ข้อความจาก Telegram/สคริปต์ ทุกจุดที่แสดงผ่าน esc() ; ลิงก์รับเฉพาะ http/https */
+let tgUrl=lsGet('fleet:alert:url')||'', tgTok=lsGet('fleet:alert:tok')||'';
+let tgRows=[], tgErr='', tgLoaded=false, tgLoading=false, tgSeq=0, tgPend=0, tgLastRecv='', tgFetched='', tgFresh=0, tgTrunc=false;
+let tgPreset='7', tgFrom='', tgTo='', tgType='all', tgSt='all', tgQ='', tgOpen='', tgShow=20, tgFlash='', tgDraft={}, tgDeferred=false;
+let tgTimer=null, tgFlashTimer=null;
+const TG_STATUS=['ใหม่','รับทราบ','โทรแจ้งแล้ว'];
+const TG_ST_CLS={'ใหม่':'new','รับทราบ':'ack','โทรแจ้งแล้ว':'called'};
+const TG_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TG_TYPE_KNOWN=[['หลับตา','#ef4444','#fee2e2','#b91c1c'],['จี้','#f59e0b','#fef3c7','#b45309'],['โทรศัพท์','#8b5cf6','#ede9fe','#6d28d9']];
+const TG_TYPE_EXTRA=[['#0ea5e9','#e0f2fe','#0369a1'],['#14b8a6','#ccfbf1','#0f766e'],['#ec4899','#fce7f3','#be185d'],['#64748b','#e2e8f0','#334155'],['#84cc16','#ecfccb','#4d7c0f']];
+function tgTypeCol(t){
+  t=String(t||'');
+  for(const k of TG_TYPE_KNOWN)if(t.indexOf(k[0])>=0)return {c:k[1],bg:k[2],fg:k[3]};
+  let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+  const x=TG_TYPE_EXTRA[h%TG_TYPE_EXTRA.length];return {c:x[0],bg:x[1],fg:x[2]};
+}
+function tgStatusOf(r){return TG_STATUS.indexOf(r.status)>=0?r.status:'ใหม่';}
+function tgSafeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:'';}
+function tgYmd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function tgAddDays(ds,n){const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return tgYmd(d);}
+function tgRange(){
+  const t=todayStr();
+  if(tgPreset==='0')return [t,t];
+  if(tgPreset==='1'){const y=tgAddDays(t,-1);return [y,y];}
+  if(tgPreset==='7')return [tgAddDays(t,-6),t];
+  if(tgPreset==='30')return [tgAddDays(t,-29),t];
+  let f=/^\d{4}-\d{2}-\d{2}$/.test(tgFrom)?tgFrom:tgAddDays(t,-6), to=/^\d{4}-\d{2}-\d{2}$/.test(tgTo)?tgTo:t;
+  if(f>to){const x=f;f=to;to=x;}
+  if(tgAddDays(f,92)<to)f=tgAddDays(to,-92);     /* กันช่วงยาวเกินไป (สูงสุด ~3 เดือน) */
+  return [f,to];
+}
+function tgDays(r){const a=[];let d=r[0],g=0;while(d<=r[1]&&g++<95){a.push(d);d=tgAddDays(d,1);}return a;}
+function tgDLabel(ds,short){const p=ds.split('-');return short?(+p[2])+'/'+(+p[1]):(+p[2])+' '+TG_MON[+p[1]-1];}
+function tgTime(w){return String(w||'').substr(11,5);}
+function tgFmtPhone(p){
+  const d=String(p||'').replace(/\D/g,'');
+  if(d.length===10)return d.substr(0,3)+'-'+d.substr(3,3)+'-'+d.substr(6);
+  if(d.length===9)return d.substr(0,2)+'-'+d.substr(2,3)+'-'+d.substr(5);
+  return String(p||'');
+}
+function tgNowStr(){const d=new Date();return tgYmd(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');}
+function tgErrText(e){
+  const c=e&&e.code;
+  if(e&&e.timeout)return 'สคริปต์แจ้งเตือนตอบช้าเกินไป (หมดเวลารอ)';
+  if(c==='unauthorized')return 'รหัส API ไม่ถูกต้อง — ตรวจที่ ⚙ ตั้งค่า';
+  if(c==='not_configured')return 'ฝั่งสคริปต์ยังไม่ได้ตั้ง API_TOKEN';
+  if(c==='need_name')return 'ยังไม่ได้ตั้งชื่อผู้บันทึก (CC)';
+  if(c==='not_found')return 'ไม่พบรายการนี้ในชีต (อาจถูกลบ)';
+  if(c==='busy')return 'ระบบกำลังบันทึกอยู่ ลองใหม่อีกครั้ง';
+  if(c==='bad_response')return 'ได้คำตอบที่อ่านไม่ได้ (ตรวจว่าตั้ง Who has access = Anyone และใช้ URL ที่ลงท้าย /exec)';
+  if(c)return 'สคริปต์ตอบว่า '+c;
+  return 'ต่อสคริปต์แจ้งเตือนไม่ได้';
+}
+async function tgApi(action,payload,ms){
+  if(!tgUrl||!tgTok){const e=new Error('not_set');e.code='not_set';throw e;}
+  const r=await xfetch(tgUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({token:tgTok,action:action},payload||{}))},ms||NET_TIMEOUT_LONG);
+  let j=null;try{j=await r.json();}catch(e){const x=new Error('bad_response');x.code='bad_response';throw x;}
+  if(!j||j.ok!==true){const x=new Error((j&&j.error)||'error');x.code=(j&&j.error)||'error';throw x;}
+  return j;
+}
+function tgConfigured(){return !!(tgUrl&&tgTok);}
+
+/* ---------- โหลดข้อมูล ---------- */
+async function tgLoad(silent){
+  if(!tgConfigured()){if(tab==='alerts')tgPaint(true);return;}
+  const seq=++tgSeq;
+  tgLoading=true; if(!silent&&tab==='alerts')tgPaint(true);
+  try{
+    const r=tgRange();
+    const j=await tgApi('list',{from:r[0],to:r[1]});
+    if(seq!==tgSeq)return;                  /* มีคำขอใหม่กว่าแล้ว (เปลี่ยนช่วงวันที่ระหว่างรอ) ทิ้งผลเก่า */
+    if(tgPend>0)return;                      /* กำลังบันทึกสถานะอยู่ ไม่เอาข้อมูลเก่าจากเซิร์ฟเวอร์มาทับค่าที่เพิ่งกด */
+    tgRows=Array.isArray(j.rows)?j.rows:[]; tgTrunc=!!j.truncated; tgLastRecv=j.lastRecv||''; tgErr=''; tgLoaded=true;
+    const d=new Date(); tgFetched=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  }catch(e){ if(seq===tgSeq)tgErr=tgErrText(e); }
+  finally{ if(seq===tgSeq){tgLoading=false; if(tab==='alerts')tgPaint(false);} }
+}
+function tgBadge(){
+  const b=document.getElementById('tgBadge'); if(!b)return;
+  const n=(tgConfigured()&&!tgErr)?tgFresh:0;
+  b.hidden=!(n>0); b.textContent=n>99?'99+':String(n);
+}
+async function tgPoll(){
+  if(!tgConfigured()||document.hidden)return;
+  if(tab==='alerts')await tgLoad(true);
+  try{const j=await tgApi('count',{},NET_TIMEOUT); tgFresh=Number(j.fresh)||0; if(j.lastRecv)tgLastRecv=j.lastRecv; if(tab!=='alerts')tgErr='';}
+  catch(e){ if(tab!=='alerts')tgErr=tgErrText(e); }
+  tgBadge();
+}
+function tgStart(){
+  if(tgTimer){clearInterval(tgTimer);tgTimer=null;}
+  tgBadge();
+  if(!tgConfigured())return;
+  tgPoll();
+  let n=0;
+  tgTimer=setInterval(()=>{n++; if(tab==='alerts'||n%2===0)tgPoll();},60000);   /* หน้านี้ทุก 1 นาที · หน้าอื่นทุก 2 นาที (แค่อัปเดตเลขแดง) */
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tgConfigured())tgPoll();});
+
+/* ---------- คำนวณจากรายการ ---------- */
+function tgFiltered(){
+  const q=tgQ.trim().toLowerCase();
+  return tgRows.filter(r=>{
+    if(tgType!=='all'&&r.type!==tgType)return false;
+    if(tgSt!=='all'&&tgStatusOf(r)!==tgSt)return false;
+    if(q&&[r.driver,r.plate,r.ev,r.place,r.type,r.phone].join(' ').toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+}
+function tgTypeList(){
+  const c={};tgRows.forEach(r=>{const t=r.type||'(ไม่ระบุ)';c[t]=(c[t]||0)+1;});
+  return Object.keys(c).map(k=>[k,c[k]]).sort((a,b)=>b[1]-a[1]);
+}
+function tgRepeat(){
+  const m={};
+  tgRows.forEach(r=>{const n=String(r.driver||'').trim();if(!n)return;(m[n]=m[n]||{n:0,t:{}}).n++;m[n].t[r.type]=(m[n].t[r.type]||0)+1;});
+  return Object.keys(m).filter(k=>m[k].n>=2).map(k=>({name:k,n:m[k].n,t:m[k].t})).sort((a,b)=>b.n-a.n);
+}
+/* กราฟแท่งซ้อนรายวัน: ตัวเลขของแต่ละประเภทอยู่ในแท่ง (ถ้าแท่งเตี้ยเกินไปจะไม่แสดงตัวเลขในแท่ง แต่ยังอ่านได้จากตัวเลขรวมด้านบน/ข้อความที่ชี้เมาส์) */
+function tgChart(days,types){
+  const cnt={};days.forEach(d=>cnt[d]={});
+  tgRows.forEach(r=>{const d=String(r.when||'').substr(0,10);if(cnt[d]){const t=r.type||'(ไม่ระบุ)';cnt[d][t]=(cnt[d][t]||0)+1;}});
+  const tot=d=>Object.keys(cnt[d]).reduce((s,k)=>s+cnt[d][k],0);
+  const maxT=Math.max(1,...days.map(tot));
+  const unit=Math.max(4,Math.min(12,150/maxT)), minSeg=18;
+  const raw=d=>types.reduce((s,t)=>s+(cnt[d][t[0]]?Math.max(cnt[d][t[0]]*unit,minSeg):0),0);
+  const maxH=Math.max(1,...days.map(raw));
+  const f=Math.min(1,200/maxH);
+  const short=days.length>14;
+  return '<div class="tga-chart"><div class="tga-bars">'+days.map(d=>{
+    const t=tot(d);
+    const tip=tgDLabel(d)+' · รวม '+t+' ครั้ง'+types.filter(x=>cnt[d][x[0]]).map(x=>' · '+x[0]+' '+cnt[d][x[0]]).join('');
+    const segs=types.map(x=>{const n=cnt[d][x[0]]||0;if(!n)return '';
+      const h=Math.max(n*unit,minSeg)*f;
+      return '<div style="height:'+h.toFixed(1)+'px;background:'+tgTypeCol(x[0]).c+'">'+(h>=13?n:'')+'</div>';}).join('');
+    return '<div class="tga-bar" title="'+esc(tip)+'"><div class="tot">'+(t||'')+'</div><div class="stk">'+segs+'</div><div class="lb">'+esc(tgDLabel(d,short))+'</div></div>';
+  }).join('')+'</div></div>'
+  +'<div class="tga-leg">'+types.map(x=>'<span><i style="background:'+tgTypeCol(x[0]).c+'"></i>'+esc(x[0])+'</span>').join('')+'</div>';
+}
+
+/* ---------- วาดหน้า ---------- */
+function tgRowHTML(r){
+  const s=tgStatusOf(r), col=tgTypeCol(r.type), open=tgOpen===r.key, w=String(r.when||'');
+  const d=w.substr(0,10), ph=String(r.phone||'').replace(/[^\d+]/g,'');
+  const bits=[r.place?esc(r.place):'', (r.speed!=null&&!isNaN(r.speed))?'<span class="mono">'+esc(r.speed)+'</span> กม./ชม.':''].filter(Boolean).join(' · ');
+  const links=[
+    ph?'<a class="tel" href="tel:'+esc(ph)+'">📞 '+esc(tgFmtPhone(r.phone))+'</a>':'',
+    tgSafeUrl(r.mapUrl)?'<a href="'+esc(tgSafeUrl(r.mapUrl))+'" target="_blank" rel="noopener noreferrer">แผนที่ ›</a>':'',
+    tgSafeUrl(r.tgUrl)?'<a href="'+esc(tgSafeUrl(r.tgUrl))+'" target="_blank" rel="noopener noreferrer">เปิดใน Telegram ›</a>':'',
+    tgSafeUrl(r.checkUrl)?'<a href="'+esc(tgSafeUrl(r.checkUrl))+'" target="_blank" rel="noopener noreferrer">ตรวจสอบ (ภาพ/วิดีโอ) ›</a>':''
+  ].filter(Boolean).join('');
+  const next=s==='ใหม่'?'รับทราบ':(s==='รับทราบ'?'โทรแจ้งแล้ว':'');
+  const btn=next?'<button class="tga-go'+(next==='โทรแจ้งแล้ว'?' alt':'')+'" data-tgk="'+esc(r.key)+'" data-tgs="'+esc(next)+'">'+(next==='รับทราบ'?'รับทราบ':'โทรแจ้งแล้ว')+'</button>':'';
+  let h='<div class="tga-r'+(open?' open':'')+'" data-tgrow="'+esc(r.key)+'">'
+    +'<div class="tga-t"><b>'+esc(tgTime(w))+'</b><small>'+(d?esc(tgDLabel(d)):'')+'</small></div>'
+    +'<div class="tga-ty" style="background:'+col.bg+';color:'+col.fg+'"><i style="background:'+col.c+'"></i>'+esc(r.type||'(ไม่ระบุ)')+'</div>'
+    +'<div class="tga-m"><div class="a"><span class="mono">'+esc(r.plate||'-')+'</span>'+(r.ev?' · '+esc(r.ev):'')+' · '+esc(r.driver||'(ไม่ระบุ พจส.)')+'</div>'
+    +(bits?'<div class="b">'+bits+'</div>':'')+(links?'<div class="tga-links">'+links+'</div>':'')+'</div>'
+    +'<div class="tga-a"><span class="tga-st '+TG_ST_CLS[s]+'">'+esc(s)+'</span>'+btn+'</div></div>';
+  if(open)h+=tgDetailHTML(r,s,ph);
+  return h;
+}
+function tgDetailHTML(r,s,ph){
+  const draft=tgDraft[r.key]!==undefined?tgDraft[r.key]:(r.note||'');
+  const hist=String(r.hist||'').split('\n').filter(Boolean).reverse();
+  const who=[];
+  if(r.ackBy)who.push('รับทราบโดย <b>'+esc(r.ackBy)+'</b>'+(r.ackAt?' ('+esc(String(r.ackAt).substr(5,11))+')':''));
+  if(r.calledBy)who.push('โทรแจ้งโดย <b>'+esc(r.calledBy)+'</b>'+(r.calledAt?' ('+esc(String(r.calledAt).substr(5,11))+')':''));
+  return '<div class="tga-d"><div>'
+    +'<div class="tga-steps"><b>ขั้นตอนติดตาม</b>'+TG_STATUS.map(x=>'<button class="tga-step'+(x===s?' on':'')+'" data-tgk="'+esc(r.key)+'" data-tgs="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
+    +(ph?'<div class="tga-tel"><div><small>โทรหา '+esc(r.driver||'พจส.')+'</small><span class="n">'+esc(tgFmtPhone(r.phone))+'</span></div><a class="tga-call" href="tel:'+esc(ph)+'">กดโทร</a></div>'
+        :'<div class="tga-tel none"><div><small>ไม่พบเบอร์โทรในข้อความแจ้งเตือนนี้ (รายการก่อนเปิดเก็บเบอร์ หรือ GPS ไม่ได้ส่งเบอร์มา)</small></div></div>')
+    +(who.length?'<div class="tga-hist" style="margin-top:10px">'+who.map(x=>'<div>'+x+'</div>').join('')+'</div>':'')
+    +'</div><div>'
+    +'<textarea id="tgNote" data-tgnotek="'+esc(r.key)+'" maxlength="500" placeholder="บันทึกการติดตาม เช่น โทรแจ้ง พจส. แล้ว รับทราบ จะหยุดพักรถ…">'+esc(draft)+'</textarea>'
+    +'<div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="tga-go" data-tgnote="'+esc(r.key)+'">บันทึกโน้ต</button><span style="font-size:12px;color:var(--tl)">ใครก็ตามที่เข้าระบบอ่านโน้ตนี้ได้</span></div>'
+    +'<div class="tga-hist"><b>ประวัติ</b><div>'+esc(String(r.recv||'').substr(11,5))+' · ระบบรับแจ้งเตือน</div>'+hist.map(x=>'<div>'+esc(x.replace(/^\d{4}-/,'').replace(/:\d{2} · /,' · '))+'</div>').join('')+'</div>'
+    +'</div></div>';
+}
+function tgFeedHTML(){
+  const rows=tgFiltered();
+  if(!rows.length)return '<div class="tga-empty">'+(tgLoading&&!tgLoaded?'กำลังโหลด…':(tgRows.length?'ไม่มีรายการที่ตรงกับตัวกรอง':'ไม่มีแจ้งเตือนในช่วงที่เลือก'))+'</div>';
+  const shown=rows.slice(0,tgShow);
+  return shown.map(tgRowHTML).join('')+(rows.length>shown.length?'<button class="tga-more" data-tgmore="1">แสดงเพิ่มอีก '+Math.min(20,rows.length-shown.length)+' รายการ (เหลือ '+(rows.length-shown.length)+')</button>':'');
+}
+function tgFeedHead(){
+  const rows=tgFiltered(), r=tgRange();
+  return '<h3>รายการแจ้งเตือน · ล่าสุดอยู่บน</h3><span>แสดง '+Math.min(tgShow,rows.length)+' จาก '+rows.length+' รายการ ('+esc(tgDLabel(r[0]))+(r[1]!==r[0]?' – '+esc(tgDLabel(r[1])):'')+')'+(tgTrunc?' · มีมากกว่านี้ ย่อช่วงวันที่ให้สั้นลง':'')+'</span>';
+}
+function tgPill(){
+  if(!tgConfigured())return '<span class="tga-pill off"><i></i>ยังไม่ได้ตั้งค่า</span>';
+  if(tgErr)return '<span class="tga-pill bad"><i></i>'+esc(tgErr)+'</span>';
+  if(!tgLoaded)return '<span class="tga-pill wait"><i></i>กำลังเชื่อมต่อ…</span>';
+  return '<span class="tga-pill ok"><i></i>เชื่อมต่อปกติ · ดึงล่าสุด '+esc(tgFetched)+'</span>'
+    +(tgLastRecv?'<span class="tga-pill wait" title="เวลาที่สคริปต์รับแจ้งเตือนล่าสุดจาก Telegram">รับล่าสุดจาก Telegram '+esc(String(tgLastRecv).substr(5,11))+'</span>':'');
+}
+function tgPaint(force){
+  const a=document.activeElement;
+  if(!force&&a&&a.id==='tgNote'){tgDeferred=true;return;}     /* กำลังพิมพ์โน้ตอยู่ ไม่วาดทับ (ไม่งั้นตัวพิมพ์หาย) */
+  tgDeferred=false;
+  const y=window.scrollY||0;
+  tgBadge();
+  const v=document.getElementById('view');
+  if(!tgConfigured()){
+    v.innerHTML='<div class="tga"><div class="tga-title"><div><h2>แจ้งเตือนพฤติกรรมการขับขี่</h2><p>รับจากระบบ GPS ผ่านกลุ่ม Telegram มารวมในหน้าเดียว</p></div></div>'
+      +'<div class="tga-feed"><div class="tga-setup"><h3>ยังไม่ได้เชื่อมต่อสคริปต์รับแจ้งเตือน</h3><p>ใส่ URL และรหัส API ของสคริปต์รับแจ้งเตือน (ได้จากขั้นตอนติดตั้ง Web app) ที่ปุ่ม ⚙ ตั้งค่า ครั้งเดียวต่อเครื่อง จากนั้นหน้านี้จะดึงแจ้งเตือนมาให้อัตโนมัติทุก 1 นาที</p><button class="tga-go" data-tgsetup="1">เปิดหน้าตั้งค่า</button></div></div></div>';
+    return;
+  }
+  const r=tgRange(), days=tgDays(r), types=tgTypeList();
+  const sCnt={ใหม่:0,รับทราบ:0,โทรแจ้งแล้ว:0};tgRows.forEach(x=>sCnt[tgStatusOf(x)]++);
+  const rep=tgRepeat(), repMax=rep.length?rep[0].n:1;
+  const severe=tgRows.filter(x=>String(x.type||'').indexOf('หลับตา')>=0).length;
+  const kpi=(k,val,unit,c,l)=>'<div class="tga-kpi"><div class="k">'+k+'</div><div class="v" style="color:'+c+'">'+val+'<small>'+unit+'</small></div><div class="l" style="background:'+l+'"></div></div>';
+  const chip=(on,att,lab,n)=>'<button class="tga-chip'+(on?' on':'')+'" '+att+'>'+esc(lab)+(n!==undefined?' <span class="mono">'+n+'</span>':'')+'</button>';
+  v.innerHTML='<div class="tga">'
+   +'<div class="tga-title"><div><h2>แจ้งเตือนพฤติกรรมการขับขี่</h2><p>รับจากระบบ GPS ผ่านกลุ่ม Telegram · อัปเดตอัตโนมัติทุก 1 นาที</p></div>'
+   +'<div class="tga-right"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">'+tgPill()+'</div>'
+   +'<div class="tga-range"><div class="tga-pre">'+[['0','วันนี้'],['1','เมื่อวาน'],['7','7 วัน'],['30','30 วัน']].map(p=>'<button class="tga-btn'+(tgPreset===p[0]?' on':'')+'" data-tgpre="'+p[0]+'">'+p[1]+'</button>').join('')+'</div>'
+   +'<div class="tga-dates"><span>จาก</span><input type="date" id="tgFrom" value="'+esc(r[0])+'"><span>ถึง</span><input type="date" id="tgTo" value="'+esc(r[1])+'"></div>'
+   +'<button class="tga-btn" data-tgrefresh="1">⟳ ดึงใหม่</button></div></div></div>'
+   +'<div class="tga-kpis">'
+     +kpi('ทั้งหมดในช่วงที่เลือก',tgRows.length,'รายการ','#0b1b33','linear-gradient(90deg,#2563eb,#60a5fa)')
+     +kpi('ใหม่ (รอตรวจสอบ)',sCnt['ใหม่'],'รายการ','#1d4ed8','linear-gradient(90deg,#1d4ed8,#22d3ee)')
+     +kpi('ร้ายแรง (หลับตาขณะขับขี่)',severe,'รายการ','#b91c1c','linear-gradient(90deg,#ef4444,#fca5a5)')
+     +kpi('โทรแจ้งแล้ว',sCnt['โทรแจ้งแล้ว'],'รายการ','#047857','linear-gradient(90deg,#059669,#6ee7b7)')
+     +kpi('พจส. ที่โดนซ้ำ',rep.length,'คน','#b45309','linear-gradient(90deg,#f59e0b,#fcd34d)')
+   +'</div>'
+   +'<div class="tga-filters"><span class="tga-fl">ประเภท</span><span class="tga-chips">'+chip(tgType==='all','data-tgtype="all"','ทั้งหมด',tgRows.length)
+     +types.map(t=>chip(tgType===t[0],'data-tgtype="'+esc(t[0])+'"',t[0],t[1])).join('')+'</span>'
+   +'<span class="tga-fl" style="margin-left:6px">สถานะ</span><span class="tga-chips">'+chip(tgSt==='all','data-tgst="all"','ทั้งหมด',tgRows.length)
+     +TG_STATUS.map(s=>chip(tgSt===s,'data-tgst="'+esc(s)+'"',s,sCnt[s])).join('')+'</span>'
+   +'<input type="search" class="tga-q" id="tgQ" placeholder="ค้นหา พจส. ทะเบียน สถานที่" value="'+esc(tgQ)+'"></div>'
+   +'<div class="tga-cols"><div class="tga-feed"><div class="tga-fh" id="tgFh">'+tgFeedHead()+'</div>'+(tgFlash?'<div class="tga-flash" id="tgFlash">'+esc(tgFlash)+'</div>':'')+'<div id="tgFeed">'+tgFeedHTML()+'</div></div>'
+   +'<div class="tga-side">'
+     +'<div class="tga-pan"><h3>แจ้งเตือนรายวัน<span>ตัวเลข = จำนวนครั้งแต่ละประเภท</span></h3>'+(types.length?tgChart(days,types):'<div class="tga-empty" style="padding:20px 0">ไม่มีข้อมูลในช่วงนี้</div>')+'</div>'
+     +'<div class="tga-pan"><h3>โดนซ้ำ ควรติดตาม<span>ตั้งแต่ 2 ครั้งขึ้นไป</span></h3>'
+       +(rep.length?rep.slice(0,8).map(p=>'<div class="tga-rp"><div class="t"><b>'+esc(p.name)+'</b><em>'+p.n+' ครั้ง</em></div><div class="bar"><i style="width:'+Math.round(p.n/repMax*100)+'%"></i></div><div class="s">'+Object.keys(p.t).sort((a,b)=>p.t[b]-p.t[a]).map(k=>esc(k)+' '+p.t[k]).join(' · ')+'</div></div>').join('')
+         :'<div class="tga-empty" style="padding:14px 0">ยังไม่มีใครโดนซ้ำในช่วงนี้</div>')+'</div>'
+     +'<div class="tga-note"><b>เรื่องข้อมูลส่วนบุคคล</b><br>หน้านี้แสดงชื่อและเบอร์โทร พจส. ให้เฉพาะผู้ที่เข้าระบบนี้เพื่อติดตามงาน ห้ามนำไปเผยแพร่ต่อ · ภาพ/วิดีโอดูได้ที่ลิงก์ "ตรวจสอบ" และ Telegram (ยังไม่เก็บไว้ในระบบนี้)</div>'
+   +'</div></div></div>';
+  if(y)window.scrollTo(0,y);
+}
+function tgPaintFeed(){
+  const f=document.getElementById('tgFeed'),h=document.getElementById('tgFh');
+  if(!f||!h){tgPaint(true);return;}
+  f.innerHTML=tgFeedHTML();h.innerHTML=tgFeedHead();
+}
+function renderAlerts(){
+  tgPaint(true);
+  if(tgConfigured()&&!tgLoading)tgLoad(true);           /* เปิดแท็บทุกครั้ง = ดึงสดทันที */
+}
+function tgSetFlash(msg){
+  tgFlash=msg||'';
+  if(tgFlashTimer){clearTimeout(tgFlashTimer);tgFlashTimer=null;}
+  if(msg)tgFlashTimer=setTimeout(()=>{tgFlash='';if(tab==='alerts')tgPaint(false);},9000);
+}
+
+/* ---------- เปลี่ยนสถานะ / โน้ต ---------- */
+async function tgSetStatus(key,status){
+  if(!adminName){alert('กรุณาตั้งชื่อผู้บันทึก (CC) ที่ปุ่ม ⚙ ก่อน เพื่อให้ระบบจดว่าใครเป็นคนกด');openLogin();return;}
+  if(TG_STATUS.indexOf(status)<0)return;
+  const r=tgRows.find(x=>x.key===key); if(!r||tgStatusOf(r)===status)return;
+  const snap=JSON.stringify(r), now=tgNowStr();
+  r.status=status;
+  if(status==='ใหม่'){r.ackBy=r.ackAt=r.calledBy=r.calledAt='';}
+  else if(status==='รับทราบ'){r.ackBy=adminName;r.ackAt=now;r.calledBy=r.calledAt='';}
+  else{if(!r.ackBy){r.ackBy=adminName;r.ackAt=now;}r.calledBy=adminName;r.calledAt=now;}
+  tgSetFlash('');
+  tgPend++; tgPaint(true);
+  try{
+    const j=await tgApi('setStatus',{key:key,status:status,by:adminName});
+    Object.assign(r,j.row);
+  }catch(e){
+    Object.assign(r,JSON.parse(snap));
+    tgSetFlash('บันทึกสถานะไม่สำเร็จ ("'+status+'" ถูกย้อนกลับ): '+tgErrText(e)+' — ลองกดอีกครั้ง');
+  }finally{tgPend--; if(tab==='alerts')tgPaint(true);}
+  if(tgConfigured())tgPoll();
+}
+async function tgSaveNote(key){
+  if(!adminName){alert('กรุณาตั้งชื่อผู้บันทึก (CC) ที่ปุ่ม ⚙ ก่อน');openLogin();return;}
+  const r=tgRows.find(x=>x.key===key); if(!r)return;
+  const ta=document.getElementById('tgNote');
+  const text=ta?ta.value:(tgDraft[key]!==undefined?tgDraft[key]:r.note||'');
+  tgPend++;
+  try{
+    const j=await tgApi('setNote',{key:key,note:text,by:adminName});
+    Object.assign(r,j.row); delete tgDraft[key]; tgSetFlash('');
+  }catch(e){ tgDraft[key]=text; tgSetFlash('บันทึกโน้ตไม่สำเร็จ: '+tgErrText(e)+' (ข้อความที่พิมพ์ยังอยู่ในช่อง)'); }
+  finally{tgPend--; if(tab==='alerts'){ if(document.activeElement&&document.activeElement.id==='tgNote')document.activeElement.blur(); tgPaint(true);} }
+}
+
+/* ---------- เหตุการณ์ ---------- */
+document.getElementById('view').addEventListener('click',e=>{
+  if(tab!=='alerts')return;
+  const t=e.target; let b;
+  if(t.closest('a'))return;                                     /* กดลิงก์ ปล่อยให้เบราว์เซอร์เปิดเอง */
+  if((b=t.closest('[data-tgpre]'))){tgPreset=b.dataset.tgpre;tgShow=20;tgOpen='';tgLoad(false);return;}
+  if(t.closest('[data-tgrefresh]')){tgLoad(false);tgPoll();return;}
+  if(t.closest('[data-tgsetup]')){openLogin();return;}
+  if((b=t.closest('[data-tgtype]'))){tgType=b.dataset.tgtype;tgShow=20;tgPaint(true);return;}
+  if((b=t.closest('[data-tgst]'))){tgSt=b.dataset.tgst;tgShow=20;tgPaint(true);return;}
+  if(t.closest('[data-tgmore]')){tgShow+=20;tgPaintFeed();return;}
+  if((b=t.closest('[data-tgnote]'))){tgSaveNote(b.dataset.tgnote);return;}
+  if((b=t.closest('[data-tgk]'))){tgSetStatus(b.dataset.tgk,b.dataset.tgs);return;}
+  if(t.closest('textarea,input,select'))return;
+  if((b=t.closest('[data-tgrow]'))){const k=b.dataset.tgrow;tgOpen=(tgOpen===k)?'':k;tgPaint(true);return;}
+});
+document.getElementById('view').addEventListener('change',e=>{
+  if(tab!=='alerts')return;
+  if(e.target.id==='tgFrom'||e.target.id==='tgTo'){
+    const f=document.getElementById('tgFrom').value,to=document.getElementById('tgTo').value;
+    if(f&&to){tgFrom=f;tgTo=to;tgPreset='c';tgShow=20;tgOpen='';tgLoad(false);}
+  }
+});
+document.getElementById('view').addEventListener('input',e=>{
+  if(tab!=='alerts')return;
+  if(e.target.id==='tgQ'){tgQ=e.target.value;tgShow=20;tgPaintFeed();return;}   /* วาดเฉพาะรายการ ช่องค้นหาไม่เสียโฟกัส */
+  if(e.target.id==='tgNote')tgDraft[e.target.dataset.tgnotek]=e.target.value;
+});
+
 
 /* ---------- ช่องเลือกวันที่ของหน้า 6 ---------- */
 document.getElementById('view').addEventListener('input',e=>{
@@ -6418,7 +6867,7 @@ async function boot_(){
   await withBusy('กำลังโหลดข้อมูล…',async()=>{await Promise.allSettled([loadConfig(),loadRoutes(),loadOmsCfg(),loadTruckNotes(),loadDay()]);});
   document.getElementById('fleetcount').textContent=Array.isArray(config)?config.length:'?';
   updateAdminChip();
-  render();flag('ok');startPoll();startAlarms();startOmsWork();fitTabs();
+  render();flag('ok');startPoll();startAlarms();startOmsWork();tgStart();fitTabs();
   if(tab==='roster')scrollToCurrentHour();
   if(!adminName||!backendURL)openLogin();
 }
