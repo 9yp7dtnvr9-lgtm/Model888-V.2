@@ -861,6 +861,17 @@ function jtBadgeJ(j){
   const b=jtBadge(isModel1212(j)?'main':jobType(j));
   return b+(isModel1212(j)?' <span class="tag m1212">สายยาว-ขึ้นเอง</span>':'');
 }
+/* ============ งาน "เปล่า"/ลากหาง ที่ไม่นับเป็นผลงาน (v66 · 2026-11-29) ============
+   ผู้ใช้สั่ง: ใบงานที่ชื่อสินค้าตรงกับรายการนี้ เป็นเที่ยวที่ไม่มีรายได้ ไม่ต้องนับเป็นเที่ยววิ่งงานในหน้าสรุป
+   (หน้า 4 · Dashboard · Performance พจส. · ประวัติรายบุคคล · คัดลอกสรุป) — เวลา ชม./รอบ และ กม. ของงานกลุ่มนี้ถูกตัดออกจากค่าเฉลี่ยด้วย
+   หน้า 1 (เช็กคนขับ&จ่ายงาน) · หน้า 2 (รายละเอียดงาน) · หน้า 3 (สถานะการวิ่งงาน) · ส่ง OMS · ส่งออก Excel ยังเห็น/ทำงานตามเดิมทุกอย่าง
+   ตรงตัวทั้งชื่อ (ตัดช่องว่าง/ตัวเล็กใหญ่/วงเล็บเต็มความกว้างให้เท่ากันก่อนเทียบ) — จะเพิ่ม/ลบชื่อ แก้เฉพาะรายการด้านล่างที่เดียว */
+const NONWORK_PRODUCTS=['ลากหางเปล่า(ให้เบี้ยเลี้ยง)','ลากหางเปล่า','ลากหางซ่อม','ลากหางหนัก(รถเสีย)','ตู้เปล่า','เทสลิ้ง','ทอยตู้หนัก'];
+function nwNorm(s){return String(s==null?'':s).normalize('NFC').replace(/[\s\u200b]+/g,'').replace(/\uff08/g,'(').replace(/\uff09/g,')').toLowerCase();}
+const NONWORK_SET=new Set(NONWORK_PRODUCTS.map(nwNorm));
+function isNonWork(j){return !!j&&NONWORK_SET.has(nwNorm(j.product));}
+function workJobs(list){return (list||[]).filter(j=>!isNonWork(j));}
+function nonWorkCount(list){return (list||[]).reduce((n,j)=>n+(isNonWork(j)?1:0),0);}
 function jobType(j){
   if(!j)return 'main';
   if(isModel1212(j))return 'main';                 /* บังคับเป็นงานหลัก_BU4 ทุกต้นทาง */
@@ -3490,7 +3501,7 @@ function tablePlanVsActual(){
   if(planMigDate!==curDate){planMigDate=curDate;if(migratePlanKeys())saveDay();}
   /* นับงานจริงแยกตามกลุ่มและสินค้า */
   const act={}; JOBTYPES.forEach(x=>act[x.k]={});
-  for(const j of day.jobs){
+  for(const j of workJobs(day.jobs)){
     const g=jobType(j);
     const p=j.product||'(ไม่ระบุสินค้า)';
     act[g][p]=(act[g][p]||0)+1;
@@ -3566,7 +3577,7 @@ function tablePlanVsActual(){
 function tableWorkTime(){
   /* แยกตามเกณฑ์เวลา 3 กลุ่ม: กะ 8 ชม. / งานสายยาว-ขึ้นเอง / สายสั้น 4 ชม. */
   const G={}; WT_GROUPS.forEach(x=>G[x.k]={ok:0,over:0,sum:0,n:0,run:0,list:[]});
-  for(const j of day.jobs){
+  for(const j of workJobs(day.jobs)){
     const b=workBreakdown(j);
     if(!b.started)continue;
     const g=G[workGroup(j)];
@@ -3629,7 +3640,7 @@ const TARGET_ROUNDS = 3;
 function outsideData(){
   const known={}; config.forEach(t=>known[t.truckNo]=1);
   const map={};
-  for(const j of (day.jobs||[])){
+  for(const j of workJobs(day.jobs)){
     const act=roundTruckOf(j);                    /* ใช้เกณฑ์เดียวกับตารางที่ 4 ตัวเลขจะได้ตรงกัน */
     if(!act||known[act])continue;
     const o=map[act]=map[act]||{truck:act,trips:0,closed:0,hrs:[],origins:{},mains:{}};
@@ -3691,7 +3702,7 @@ function roundTruckOf(j){
 }
 function roundsData(){
   const per = {};
-  for(const j of day.jobs){
+  for(const j of workJobs(day.jobs)){
     const no = roundTruckOf(j);                              /* นับรอบตามเบอร์รถที่วิ่งจริง */
     const p = per[no] = per[no] || {main:0,vt:0,oth:0,hrs:[],closed:0};
     p.byType=p.byType||{}; const gk=jobType(j);
@@ -3837,10 +3848,12 @@ function renderSummary(){
   const byType={}; JOBTYPES.forEach(x=>byType[x.k]=0);
   const runTrucks = {};
   day.jobs.forEach(j=>{
+    if(!j.closed) runTrucks[j.actualTruck||j.mainTruck||j.truck]=1;   /* "กำลังวิ่ง (คัน)" เป็นสถานะรถ นับทุกใบ รวมงานเปล่า */
+    if(isNonWork(j))return;               /* งานเปล่า/ลากหาง ไม่นับเป็นเที่ยว (v66) */
     byType[jobType(j)]++;                 /* นับตามแผนที่จ่าย ไม่ลดเมื่อปิดงาน */
     if(j.closed) closedTotal++;
-    else runTrucks[j.actualTruck||j.mainTruck||j.truck]=1;
   });
+  const nwN=nonWorkCount(day.jobs);
   const runningTrucks = Object.keys(runTrucks).length;
   const rd = roundsData().filter(r=>!r.outside);        /* ใช้ตรรกะเดียวกับตารางที่ 4 นับเฉพาะรถในกอง */
   const hitTrucks = rd.filter(r=>r.ok).length;
@@ -3853,7 +3866,7 @@ function renderSummary(){
       <div class="stat miss"><div class="lab">ขาด / ลา</div><div class="val mono">${k.absent} / ${k.leave}</div></div>
       <div class="stat gap"><div class="lab">รถครบ ${TARGET_ROUNDS} รอบ</div><div class="val mono">${hitTrucks}<small> / ${rd.length}</small></div></div>
     </section>
-    <div class="toolbar"><span class="cno">สรุปของวันที่ ${curDate} · ข้อมูลดึงจากหน้า 1 (เช็กคนขับ) หน้า 2 (จ่ายงาน) และหน้า 3 (เวลาทำงาน)</span>
+    <div class="toolbar"><span class="cno">สรุปของวันที่ ${curDate}${nwN?' · <b title="'+esc(NONWORK_PRODUCTS.join(', '))+'">ไม่นับงานเปล่า/ลากหาง '+nwN+' ใบ</b>':''} · ข้อมูลดึงจากหน้า 1 (เช็กคนขับ) หน้า 2 (จ่ายงาน) และหน้า 3 (เวลาทำงาน)</span>
       <div style="flex:1"></div><button class="btn" id="csvBtn">⬇ ส่งออก Excel</button><button class="btn" id="printBtn">🖨 พิมพ์</button></div>
     ${tableAttend()}
     ${tablePlanVsActual()}
@@ -4959,7 +4972,7 @@ function planActualOf(ds,doc){
   return withDayContext(ds,doc,()=>{
     const act={}, plan={};
     JOBTYPES.forEach(x=>{act[x.k]=0;plan[x.k]=0;});
-    for(const j of (day.jobs||[])){const g=jobType(j);act[g]=(act[g]||0)+1;}
+    for(const j of workJobs(day.jobs)){const g=jobType(j);act[g]=(act[g]||0)+1;}
     Object.keys(day.plan||{}).forEach(k=>{
       const n=Number(day.plan[k]);
       if(!isFinite(n)||n<=0)return;
@@ -5014,7 +5027,8 @@ function dashAgg(){
     A.haveDays++;
     /* --- งานของแต่ละคนในวันนั้น จับด้วยรหัส พจส. --- */
     const jobsByCode={};
-    (day2.jobs||[]).forEach(j=>{const c=String(j.code||'').trim();if(c)(jobsByCode[c]=jobsByCode[c]||[]).push(j);});
+    workJobs(day2.jobs).forEach(j=>{const c=String(j.code||'').trim();if(c)(jobsByCode[c]=jobsByCode[c]||[]).push(j);});
+    A.nonwork=(A.nonwork||0)+nonWorkCount(day2.jobs);
     /* --- คน --- ตัวเลขทั้งหมดมาจาก "ตารางที่ 1 หน้า 4" ผ่าน attendOf() ตัวเดียวกับที่หน้า 4 ใช้
        จึงตามตัวคนด้วยรหัส พจส. เหมือนหน้า 1/หน้า 4 ไม่ใช่อ่านตำแหน่งกะดิบเหมือนก่อน 2026-08-18 */
     const rs=rosterOn(ds);
@@ -5086,7 +5100,7 @@ function dashAgg(){
     });
     /* --- เที่ยว / เส้นทาง / รถ / เวลา --- */
     const per={};
-    (day2.jobs||[]).forEach(j=>{
+    workJobs(day2.jobs).forEach(j=>{
       A.trips++; row.trips++;
       const gk=jobType(j);          /* ประเภทงานนับไว้แล้วใน planActualOf ข้างบน ไม่นับซ้ำที่นี่ */
       const p=(j.product||'(ไม่ระบุ)').trim(); A.prod[p]=(A.prod[p]||0)+1;
@@ -6102,7 +6116,7 @@ function monTrips(jobs,arrive){
 function monAgg(){
   const dates=monDateList();
   const people={}, daily=[], noDataDay={};
-  let haveDays=0, orphan=0;
+  let haveDays=0, orphan=0, nonwork=0;
   const mk=(code,name)=>people[code]||(people[code]={code:code,name:name||'',truck:'',inRoster:false,dayMap:{},
     trips:0,closedN:0,km:0,came:0,late:0,absent:0,leave:0,off:0,ot:0,unchecked:0,workDays:0,over:0,runN:0,sumRun:0,
     type:{main:0,vt:0,oth_l:0,oth_s:0},prod:{chip:0,box:0,coal:0,swap:0,oth:0},routes:{}});
@@ -6113,7 +6127,8 @@ function monAgg(){
     if(!doc){noDataDay[ds]=1;return;}
     haveDays++;
     const byCode={};
-    (doc.jobs||[]).forEach(j=>{
+    nonwork+=nonWorkCount(doc.jobs);
+    workJobs(doc.jobs).forEach(j=>{
       const pg=monProdOf(j); if(monProd!=='all'&&pg!==monProd)return;
       const gk=jobType(j); dd.type[gk]=(dd.type[gk]||0)+1; dd.tot++;
       const c=String(j.code||'').trim();
@@ -6160,7 +6175,7 @@ function monAgg(){
   });
   const active=rows.filter(r=>r.trips>0);
   const sum=f=>rows.reduce((a,r)=>a+r[f],0);
-  const T={dates:dates,rows:rows,daily:daily,haveDays:haveDays,orphan:orphan,total:rows.length,active:active.length,
+  const T={dates:dates,rows:rows,daily:daily,haveDays:haveDays,orphan:orphan,nonwork:nonwork,total:rows.length,active:active.length,
     trips:sum('trips'),km:sum('km'),over:sum('over'),runN:sum('runN'),sumRun:sum('sumRun'),
     came:sum('came'),late:sum('late'),absent:sum('absent'),leave:sum('leave')};
   T.avgTrips=active.length?T.trips/active.length:0;
@@ -6336,7 +6351,7 @@ function renderMonitor(){
   document.getElementById('view').innerHTML=`<div class="mon">
     <div class="m-title"><div><h2>Performance พจส.</h2>
       <p>ดูผลงานของ พจส. ทุกคนในหน้าเดียว เลือกช่วงวันที่ได้เอง · ตัวเลขใช้สูตรเดียวกับหน้า 4 และหน้า 6</p></div>
-      <div class="m-info">ช่วงที่ดูอยู่ <b>${esc(monShort(ds[0]))}${ds.length>1?' – '+esc(monShort(ds[ds.length-1])):''}</b> · ${ds.length} วัน · มีข้อมูล ${T.haveDays} วัน${monBusy?' · กำลังดึง '+monDone+'/'+monNeed+' วัน…':''}</div></div>
+      <div class="m-info">ช่วงที่ดูอยู่ <b>${esc(monShort(ds[0]))}${ds.length>1?' – '+esc(monShort(ds[ds.length-1])):''}</b> · ${ds.length} วัน · มีข้อมูล ${T.haveDays} วัน${T.nonwork?' · <span title="'+esc(NONWORK_PRODUCTS.join(', '))+'">ไม่นับงานเปล่า/ลากหาง '+T.nonwork+' ใบ</span>':''}${monBusy?' · กำลังดึง '+monDone+'/'+monNeed+' วัน…':''}</div></div>
     <div class="m-filters">
       <div class="m-fg"><span class="m-fl">ช่วงวันที่</span>
         <span class="m-seg">${[1,3,7,14,30].map(v=>`<button data-mdays="${v}" class="${!monCustom()&&monDays===v?'on':''}">${v} วัน</button>`).join('')}</span>
