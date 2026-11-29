@@ -6400,6 +6400,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tab==='monitor'&&mo
    - หน้านี้ไม่อ่าน/ไม่เขียน day, config, routes ของระบบหลักเลย (ข้อมูลตารางวิ่งงาน/เช็กชื่อจึงไม่ได้รับผลกระทบ)
    - URL + รหัส API ของสคริปต์แจ้งเตือน ตั้งที่ ⚙ ตั้งค่า เก็บในเครื่องเท่านั้น (ห้ามฝังรหัสไว้ในไฟล์นี้ — ไฟล์นี้เคยอยู่ใน repo สาธารณะ)
    - สถานะมี 3 ขั้น: ใหม่ → รับทราบ → โทรแจ้งแล้ว  ทุก CC (ที่ตั้งชื่อผู้บันทึกแล้ว) กดได้ · ระบบบันทึกชื่อ+เวลา+ประวัติให้
+   - (v65) ในรายการแสดงเฉพาะป้ายสถานะปัจจุบัน ไม่มีปุ่มลัด · ต้องกดแถวเพื่อเปิดดูรายละเอียดแล้วเลือกสถานะในแผงรายละเอียด ป้ายถึงจะเปลี่ยนจาก "ใหม่" (แค่เปิดดูไม่ถือว่ารับทราบ)
    - กดสถานะ = เปลี่ยนที่หน้าจอทันที แล้วส่งไปบันทึก ถ้าไม่สำเร็จจะย้อนกลับและแจ้งเตือน (ไม่ปล่อยให้เห็นว่าสำเร็จทั้งที่ไม่ได้บันทึก)
    - ข้อความจาก Telegram/สคริปต์ ทุกจุดที่แสดงผ่าน esc() ; ลิงก์รับเฉพาะ http/https */
 let tgUrl=lsGet('fleet:alert:url')||'', tgTok=lsGet('fleet:alert:tok')||'';
@@ -6553,14 +6554,12 @@ function tgRowHTML(r){
     tgSafeUrl(r.tgUrl)?'<a href="'+esc(tgSafeUrl(r.tgUrl))+'" target="_blank" rel="noopener noreferrer">เปิดใน Telegram ›</a>':'',
     tgSafeUrl(r.checkUrl)?'<a href="'+esc(tgSafeUrl(r.checkUrl))+'" target="_blank" rel="noopener noreferrer">ตรวจสอบ (ภาพ/วิดีโอ) ›</a>':''
   ].filter(Boolean).join('');
-  const next=s==='ใหม่'?'รับทราบ':(s==='รับทราบ'?'โทรแจ้งแล้ว':'');
-  const btn=next?'<button class="tga-go'+(next==='โทรแจ้งแล้ว'?' alt':'')+'" data-tgk="'+esc(r.key)+'" data-tgs="'+esc(next)+'">'+(next==='รับทราบ'?'รับทราบ':'โทรแจ้งแล้ว')+'</button>':'';
   let h='<div class="tga-r'+(open?' open':'')+'" data-tgrow="'+esc(r.key)+'">'
     +'<div class="tga-t"><b>'+esc(tgTime(w))+'</b><small>'+(d?esc(tgDLabel(d)):'')+'</small></div>'
     +'<div class="tga-ty" style="background:'+col.bg+';color:'+col.fg+'"><i style="background:'+col.c+'"></i>'+esc(r.type||'(ไม่ระบุ)')+'</div>'
     +'<div class="tga-m"><div class="a"><span class="mono">'+esc(r.plate||'-')+'</span>'+(r.ev?' · '+esc(r.ev):'')+' · '+esc(r.driver||'(ไม่ระบุ พจส.)')+'</div>'
     +(bits?'<div class="b">'+bits+'</div>':'')+(links?'<div class="tga-links">'+links+'</div>':'')+'</div>'
-    +'<div class="tga-a"><span class="tga-st '+TG_ST_CLS[s]+'">'+esc(s)+'</span>'+btn+'</div></div>';
+    +'<div class="tga-a"><span class="tga-st '+TG_ST_CLS[s]+'">'+esc(s)+'</span></div></div>';
   if(open)h+=tgDetailHTML(r,s,ph);
   return h;
 }
