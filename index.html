@@ -869,7 +869,18 @@ function jtBadgeJ(j){
 const NONWORK_PRODUCTS=['ลากหางเปล่า(ให้เบี้ยเลี้ยง)','ลากหางเปล่า','ลากหางซ่อม','ลากหางหนัก(รถเสีย)','ตู้เปล่า','เทสลิ้ง','ทอยตู้หนัก'];
 function nwNorm(s){return String(s==null?'':s).normalize('NFC').replace(/[\s\u200b]+/g,'').replace(/\uff08/g,'(').replace(/\uff09/g,')').toLowerCase();}
 const NONWORK_SET=new Set(NONWORK_PRODUCTS.map(nwNorm));
-function isNonWork(j){return !!j&&NONWORK_SET.has(nwNorm(j.product));}
+/* (v67) เส้นทางที่ยกเว้นเฉพาะสินค้า+ต้นทาง+ปลายทาง: ตู้ถ่านหิน วิ่งสั้น ~5 กม. ลานปูนใหม่ -> โรงงาน AA ท่าตูม ไม่นับ
+   (ตู้ถ่านหินเส้นทางอื่นยังนับปกติ) · ตรวจจากคำสำคัญในชื่อต้นทาง/ปลายทาง เพราะชื่อเต็มในทะเบียนเส้นทางยาวและอาจมีช่องว่างต่างกัน */
+const NONWORK_ROUTES=[{product:'ตู้ถ่านหิน',originHas:'ลานปูนใหม่',destHas:'โรงงานAA'}].map(r=>({p:nwNorm(r.product),o:nwNorm(r.originHas),d:nwNorm(r.destHas)}));
+function isNonWork(j){
+  if(!j)return false;
+  const p=nwNorm(j.product);
+  if(NONWORK_SET.has(p))return true;
+  for(const r of NONWORK_ROUTES){
+    if(p===r.p&&nwNorm(j.origin).indexOf(r.o)>=0&&nwNorm(j.dest).indexOf(r.d)>=0)return true;
+  }
+  return false;
+}
 function workJobs(list){return (list||[]).filter(j=>!isNonWork(j));}
 function nonWorkCount(list){return (list||[]).reduce((n,j)=>n+(isNonWork(j)?1:0),0);}
 function jobType(j){
@@ -3866,7 +3877,7 @@ function renderSummary(){
       <div class="stat miss"><div class="lab">ขาด / ลา</div><div class="val mono">${k.absent} / ${k.leave}</div></div>
       <div class="stat gap"><div class="lab">รถครบ ${TARGET_ROUNDS} รอบ</div><div class="val mono">${hitTrucks}<small> / ${rd.length}</small></div></div>
     </section>
-    <div class="toolbar"><span class="cno">สรุปของวันที่ ${curDate}${nwN?' · <b title="'+esc(NONWORK_PRODUCTS.join(', '))+'">ไม่นับงานเปล่า/ลากหาง '+nwN+' ใบ</b>':''} · ข้อมูลดึงจากหน้า 1 (เช็กคนขับ) หน้า 2 (จ่ายงาน) และหน้า 3 (เวลาทำงาน)</span>
+    <div class="toolbar"><span class="cno">สรุปของวันที่ ${curDate}${nwN?' · <b title="'+esc(NONWORK_PRODUCTS.join(', ')+', ตู้ถ่านหิน (ลานปูนใหม่ → โรงงาน AA ท่าตูม)')+'">ไม่นับงานเปล่า/ลากหาง/ยกเว้น '+nwN+' ใบ</b>':''} · ข้อมูลดึงจากหน้า 1 (เช็กคนขับ) หน้า 2 (จ่ายงาน) และหน้า 3 (เวลาทำงาน)</span>
       <div style="flex:1"></div><button class="btn" id="csvBtn">⬇ ส่งออก Excel</button><button class="btn" id="printBtn">🖨 พิมพ์</button></div>
     ${tableAttend()}
     ${tablePlanVsActual()}
@@ -6351,7 +6362,7 @@ function renderMonitor(){
   document.getElementById('view').innerHTML=`<div class="mon">
     <div class="m-title"><div><h2>Performance พจส.</h2>
       <p>ดูผลงานของ พจส. ทุกคนในหน้าเดียว เลือกช่วงวันที่ได้เอง · ตัวเลขใช้สูตรเดียวกับหน้า 4 และหน้า 6</p></div>
-      <div class="m-info">ช่วงที่ดูอยู่ <b>${esc(monShort(ds[0]))}${ds.length>1?' – '+esc(monShort(ds[ds.length-1])):''}</b> · ${ds.length} วัน · มีข้อมูล ${T.haveDays} วัน${T.nonwork?' · <span title="'+esc(NONWORK_PRODUCTS.join(', '))+'">ไม่นับงานเปล่า/ลากหาง '+T.nonwork+' ใบ</span>':''}${monBusy?' · กำลังดึง '+monDone+'/'+monNeed+' วัน…':''}</div></div>
+      <div class="m-info">ช่วงที่ดูอยู่ <b>${esc(monShort(ds[0]))}${ds.length>1?' – '+esc(monShort(ds[ds.length-1])):''}</b> · ${ds.length} วัน · มีข้อมูล ${T.haveDays} วัน${T.nonwork?' · <span title="'+esc(NONWORK_PRODUCTS.join(', ')+', ตู้ถ่านหิน (ลานปูนใหม่ → โรงงาน AA ท่าตูม)')+'">ไม่นับงานเปล่า/ลากหาง/ยกเว้น '+T.nonwork+' ใบ</span>':''}${monBusy?' · กำลังดึง '+monDone+'/'+monNeed+' วัน…':''}</div></div>
     <div class="m-filters">
       <div class="m-fg"><span class="m-fl">ช่วงวันที่</span>
         <span class="m-seg">${[1,3,7,14,30].map(v=>`<button data-mdays="${v}" class="${!monCustom()&&monDays===v?'on':''}">${v} วัน</button>`).join('')}</span>
